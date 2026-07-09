@@ -1,0 +1,9 @@
+# Allow these dependencies to run their native build scripts.
+# pnpm blocks postinstall scripts by default; this is the explicit allowlist.
+#   sharp         -> native image processing used by next/image optimization
+#   unrs-resolver -> native module resolver used by eslint-config-next
+#   esbuild       -> bundler used by vitest / tsx
+allowBuilds:
+  esbuild: true
+  sharp: true
+  unrs-resolver: true

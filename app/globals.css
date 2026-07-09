@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+/*
+  Design tokens — "Dispatch / Instrument"
+  Cool graphite + a blueprint accent. Light-first, with a system dark theme.
+  Status is a categorical "lamp"; priority is a warm "gauge". They use different
+  FORMS so they never blur together on a row.
+*/
+
+:root {
+  color-scheme: light;
+
+  /* Surfaces & text */
+  --field: #f4f6f8;
+  --panel: #ffffff;
+  --panel-2: #fbfcfd;
+  --ink: #17191c;
+  --steel: #565d66;
+  --line: #e4e7ec;
+  --line-strong: #d3d8df;
+
+  /* Accent */
+  --blueprint: #2648d6;
+  --blueprint-strong: #1d3ab0;
+  --on-blueprint: #ffffff;
+
+  /* Danger */
+  --danger: #dc2626;
+  --danger-solid: #dc2626;
+
+  /* Status (lamp) */
+  --status-open-fg: #1d4ed8;
+  --status-open-bg: #eaf0fe;
+  --status-open-dot: #2563eb;
+  --status-progress-fg: #a85708;
+  --status-progress-bg: #fdf1e1;
+  --status-progress-dot: #f59e0b;
+  --status-done-fg: #15803d;
+  --status-done-bg: #e6f4ec;
+  --status-done-dot: #22c55e;
+
+  /* Priority (gauge) */
+  --priority-low: #6b7280;
+  --priority-medium: #ea580c;
+  --priority-high: #dc2626;
+  --gauge-track: #d7dbe1;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+
+    --field: #0f1113;
+    --panel: #17191d;
+    --panel-2: #1c1f24;
+    --ink: #eceef1;
+    --steel: #9aa2ac;
+    --line: #292d33;
+    --line-strong: #363b43;
+
+    --blueprint: #7e97ff;
+    --blueprint-strong: #93a8ff;
+    --on-blueprint: #0f1113;
+
+    --danger: #f87171;
+    --danger-solid: #dc2626;
+
+    --status-open-fg: #9db8ff;
+    --status-open-bg: #172239;
+    --status-open-dot: #5b86f5;
+    --status-progress-fg: #f0b866;
+    --status-progress-bg: #2c2110;
+    --status-progress-dot: #f59e0b;
+    --status-done-fg: #74d99f;
+    --status-done-bg: #12271b;
+    --status-done-dot: #34d399;
+
+    --priority-low: #9aa2ac;
+    --priority-medium: #fb923c;
+    --priority-high: #f87171;
+    --gauge-track: #363b43;
+  }
+}
+
+/* Expose tokens as Tailwind utilities (bg-*, text-*, border-*, font-*). */
+@theme inline {
+  --color-field: var(--field);
+  --color-panel: var(--panel);
+  --color-panel-2: var(--panel-2);
+  --color-ink: var(--ink);
+  --color-steel: var(--steel);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-blueprint: var(--blueprint);
+  --color-blueprint-strong: var(--blueprint-strong);
+  --color-on-blueprint: var(--on-blueprint);
+  --color-danger: var(--danger);
+  --color-danger-solid: var(--danger-solid);
+
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+}
+
+body {
+  background: var(--field);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+/* Quality floor: one consistent, visible focus ring everywhere. */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--blueprint);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+/* Snappier taps on touch devices; we provide our own focus/active states. */
+:where(a, button, [role="button"], label, select, summary) {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Quality floor: respect reduced-motion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Status lamp colors, driven by a data attribute so themes flip for free. */
+[data-status="Open"] {
+  --lamp-fg: var(--status-open-fg);
+  --lamp-bg: var(--status-open-bg);
+  --lamp-dot: var(--status-open-dot);
+}
+[data-status="In Progress"] {
+  --lamp-fg: var(--status-progress-fg);
+  --lamp-bg: var(--status-progress-bg);
+  --lamp-dot: var(--status-progress-dot);
+}
+[data-status="Done"] {
+  --lamp-fg: var(--status-done-fg);
+  --lamp-bg: var(--status-done-bg);
+  --lamp-dot: var(--status-done-dot);
+}
+
+/* Priority gauge color, driven by a data attribute. */
+[data-priority="Low"] {
+  --gauge: var(--priority-low);
+}
+[data-priority="Medium"] {
+  --gauge: var(--priority-medium);
+}
+[data-priority="High"] {
+  --gauge: var(--priority-high);
+}
